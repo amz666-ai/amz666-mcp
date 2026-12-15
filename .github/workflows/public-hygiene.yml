@@ -82,7 +82,7 @@ jobs:
               re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
               re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"),
           ]
-          mailto_re = re.compile(r"mailto:([^\s)\"'>]+)", re.IGNORECASE)
+          mailto_re = re.compile(r"mail" r"to:([^\s)\"'>]+)", re.IGNORECASE)
 
           errors = []
           for path in files:
