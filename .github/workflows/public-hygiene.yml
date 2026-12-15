@@ -1,0 +1,108 @@
+name: public-hygiene
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify commit author and committer identity allowlist
+        run: |
+          python3 - <<'PY'
+          import re
+          import subprocess
+          import sys
+
+          email_re = re.compile(
+              r"^(support@amz666\.ai|[0-9]+\+amz666[^@]*@users\.noreply\.github\.com|noreply@github\.com)$"
+          )
+          name_re = re.compile(r"^(AMZ666|GitHub)$")
+
+          log_out = subprocess.check_output(
+              ["git", "log", "--format=%H%x09%an%x09%ae%x09%cn%x09%ce"],
+              text=True,
+          )
+          failures = []
+          for line in log_out.strip().splitlines():
+              sha, an, ae, cn, ce = line.split("\t")
+              if not name_re.match(an) or not email_re.match(ae):
+                  failures.append(f"{sha}: invalid author {an} <{ae}>")
+              if not name_re.match(cn) or not email_re.match(ce):
+                  failures.append(f"{sha}: invalid committer {cn} <{ce}>")
+
+          if failures:
+              print("\n".join(failures), file=sys.stderr)
+              sys.exit(1)
+          print("All commit identities match the public allowlist.")
+          PY
+
+      - name: Validate server.json schema and official URLs
+        run: |
+          python3 - <<'PY'
+          import json
+          import sys
+
+          with open("server.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          if data.get("websiteUrl") != "https://open.amz666.ai":
+              print("Invalid websiteUrl in server.json", file=sys.stderr)
+              sys.exit(1)
+
+          remotes = data.get("remotes") or []
+          if not remotes or remotes[0].get("url") != "https://open.amz666.ai/mcp":
+              print("Invalid remotes[0].url in server.json", file=sys.stderr)
+              sys.exit(1)
+
+          print("server.json validated successfully.")
+          PY
+
+      - name: Verify no credentials or unauthorized mailto links
+        run: |
+          python3 - <<'PY'
+          import re
+          import subprocess
+          import sys
+
+          files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          secret_patterns = [
+              re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+              re.compile(r"\bghp_[A-Za-z0-9]{20,}\b"),
+              re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"),
+              re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+              re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"),
+          ]
+          mailto_re = re.compile(r"mailto:([^\s)\"'>]+)", re.IGNORECASE)
+
+          errors = []
+          for path in files:
+              try:
+                  with open(path, "r", encoding="utf-8") as f:
+                      content = f.read()
+              except UnicodeDecodeError:
+                  continue
+
+              for pat in secret_patterns:
+                  if pat.search(content):
+                      errors.append(f"{path}: matched credential pattern {pat.pattern}")
+
+              for match in mailto_re.finditer(content):
+                  addr = match.group(1).lower()
+                  if addr != "support@amz666.ai":
+                      errors.append(f"{path}: unauthorized mailto address {addr}")
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          print("No credentials or unauthorized mailto links detected.")
+          PY
