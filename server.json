@@ -1,125 +1,27 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.amz666/amz666-mcp",
   "title": "AMZ666 Amazon Research MCP",
-  "description": "Official Remote Streamable HTTP MCP Server for Amazon US product research, customer reviews, ABA search trends, Google Trends alignment, 1688 sourcing, and US FBA fee estimation.",
+  "description": "Remote MCP for Amazon US product research, reviews, ABA trends, 1688 sourcing & FBA fee estimation.",
   "version": "1.0.0",
   "websiteUrl": "https://open.amz666.ai",
   "repository": {
     "url": "https://github.com/amz666-ai/amz666-mcp",
-    "source": "github"
+    "source": "github",
+    "id": "1497630521"
   },
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://open.amz666.ai/mcp"
-    }
-  ],
-  "tools": [
-    {
-      "name": "get_asin_detail",
-      "title": "Amazon Product Detail",
-      "category": "Market Research",
-      "points": 1,
-      "description": "Fetch live Amazon product details by ASIN (title, bullets, price, rating distribution, BSR, monthly sales, photos, top reviews). Fullest on US; basic lookup on other marketplaces."
-    },
-    {
-      "name": "search_products",
-      "title": "Amazon Product Search",
-      "category": "Market Research",
-      "points": 1,
-      "description": "Search Amazon product listings by keyword (1 point for default mode; 2 points for US SERP mode with sponsored/organic ranks)."
-    },
-    {
-      "name": "list_bestsellers",
-      "title": "Amazon US Bestsellers & New Releases",
-      "category": "Market Research",
-      "points": 1,
-      "description": "Fetch live Amazon US Best Sellers or New Releases category rankings (up to 50 items per page)."
-    },
-    {
-      "name": "get_product_reviews",
-      "title": "Amazon US Customer Reviews",
-      "category": "Market Research",
-      "points": 2,
-      "description": "Fetch paginated Amazon US customer reviews (2 points/page) with star filter (critical/positive/1-5), sort, variant scope, Vine badge, and media filter."
-    },
-    {
-      "name": "get_review_images",
-      "title": "Amazon US Review Images",
-      "category": "Market Research",
-      "points": 0,
-      "description": "Load actual customer review photos from URLs returned by get_product_reviews (0 points, free)."
-    },
-    {
-      "name": "get_aba_rank_trend",
-      "title": "Amazon US ABA Rank Trend",
-      "category": "ABA & Trends",
-      "points": 1,
-      "description": "Query weekly Amazon US Brand Analytics (ABA) search frequency rank history, YoY comparison, and top-3 clicked ASIN shares for 1-5 exact keywords."
-    },
-    {
-      "name": "get_aba_weekly_leaderboard",
-      "title": "Amazon US ABA Weekly Leaderboard",
-      "category": "ABA & Trends",
-      "points": 1,
-      "description": "Discover Amazon US ABA top, rising, and newly ranked (8-week) search terms with top clicked categories and brands."
-    },
-    {
-      "name": "get_google_trends",
-      "title": "US Google Trends & ABA Alignment",
-      "category": "ABA & Trends",
-      "points": 3,
-      "description": "Query weekly US Google Trends relative interest and align seasonality against Amazon US ABA search rank."
-    },
-    {
-      "name": "search_1688",
-      "title": "1688 Keyword Sourcing",
-      "category": "1688 Sourcing",
-      "points": 1,
-      "description": "Search 1688 suppliers by Chinese keyword and CNY price range, returning tiered pricing, MOQ, sales volume, and factory ratings."
-    },
-    {
-      "name": "search_1688_by_image",
-      "title": "1688 Visual Image Search",
-      "category": "1688 Sourcing",
-      "points": 2,
-      "description": "Find visually matching 1688 suppliers and CNY quotes from a reference product image URL."
-    },
-    {
-      "name": "get_1688_product",
-      "title": "1688 Product & SKU Detail",
-      "category": "1688 Sourcing",
-      "points": 1,
-      "description": "Fetch full 1688 product attributes, tiered pricing, and exact per-SKU prices, stock, and weights by item ID or offer URL."
-    },
-    {
-      "name": "get_1688_shop_items",
-      "title": "1688 Factory Shop Catalog",
-      "category": "1688 Sourcing",
-      "points": 1,
-      "description": "List products, prices, and sales volumes from a 1688 factory or shop by memberId."
-    },
-    {
-      "name": "calculate_fba_fee",
-      "title": "US FBA Fee Estimator",
-      "category": "Cost Estimation",
-      "points": 0,
-      "description": "Estimate Amazon US FBA fulfillment fees in USD from metric or imperial package dimensions, weight, and price (0 points, free; excludes apparel & hazmat)."
-    },
-    {
-      "name": "amz666_quota",
-      "title": "Account Points Balance & Ledger",
-      "category": "Account",
-      "points": 0,
-      "description": "Check remaining points, total usage, and recent ledger transactions (0 points)."
-    },
-    {
-      "name": "amz666_redeem",
-      "title": "Redeem Voucher Code",
-      "category": "Account",
-      "points": 0,
-      "description": "Redeem a promo or top-up voucher code directly inside your AI chat (0 points)."
+      "url": "https://open.amz666.ai/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key from https://open.amz666.ai (format: Bearer <YOUR_API_KEY>)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
     }
   ]
 }
