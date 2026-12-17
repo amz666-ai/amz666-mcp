@@ -2,6 +2,11 @@ English | [简体中文](./README.zh-CN.md)
 
 # AMZ666 Amazon Research MCP
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/amz666-ai/amz666-mcp)
+[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.amz666%2Famz666--mcp-FF6A00?style=flat)](https://registry.modelcontextprotocol.io/v0.1/servers?search=amz666)
+[![Glama MCP](https://img.shields.io/badge/Glama-MCP_Server-111111?style=flat)](https://glama.ai/mcp/servers/amz666-ai/amz666-mcp)
+[![LobeHub MCP](https://img.shields.io/badge/LobeHub-MCP_Directory-000000?style=flat)](https://lobehub.com/mcp/amz666-ai-amz666-mcp)
+
 ![AMZ666 Amazon Research MCP](https://open.amz666.ai/og-cover.png)
 
 **Official Remote Streamable HTTP MCP Server for Amazon US product research, customer review mining, ABA search trends, Google Trends alignment, 1688 sourcing, and US FBA fee estimation.**

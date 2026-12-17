@@ -2,6 +2,11 @@
 
 # AMZ666 亚马逊选品 MCP
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/amz666-ai/amz666-mcp)
+[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.amz666%2Famz666--mcp-FF6A00?style=flat)](https://registry.modelcontextprotocol.io/v0.1/servers?search=amz666)
+[![Glama MCP](https://img.shields.io/badge/Glama-MCP_Server-111111?style=flat)](https://glama.ai/mcp/servers/amz666-ai/amz666-mcp)
+[![LobeHub MCP](https://img.shields.io/badge/LobeHub-MCP_Directory-000000?style=flat)](https://lobehub.com/mcp/amz666-ai-amz666-mcp)
+
 ![AMZ666 亚马逊选品 MCP](https://open.amz666.ai/og-cover.png)
 
 **面向 Amazon 美国站的官方远程 Streamable HTTP MCP 服务：一站覆盖商品调研、差评分析、ABA 排名趋势、Google 趋势对齐、1688 以图找货与美国站 FBA 费用估算。**

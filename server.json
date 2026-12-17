@@ -3,8 +3,20 @@
   "name": "ai.amz666/amz666-mcp",
   "title": "AMZ666 Amazon Research MCP",
   "description": "Remote MCP for Amazon US product research, reviews, ABA trends, 1688 sourcing & FBA fee estimation.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://open.amz666.ai",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/amz666-ai/amz666-mcp/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://open.amz666.ai/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/amz666-ai/amz666-mcp",
     "source": "github",
